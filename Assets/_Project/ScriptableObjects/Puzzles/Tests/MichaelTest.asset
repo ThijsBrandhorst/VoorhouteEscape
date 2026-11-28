@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f986a1fa1891e34fb1e3785b4359860, type: 3}
+  m_Name: MichaelTest
+  m_EditorClassIdentifier: 
+  puzzleId: MichaelTest
+  title: MeesterMichael
+  windowTitle: OPDRACHT
+  category: 5
+  difficulty: 1
+  skin: 0
+  instructions: 
+  completionMessage: Goed gedaan! Je hebt de opdracht voltooid.
+  stationPrompt: Opdracht starten
+  maxWrongAttempts: 0
+  timeLimitSeconds: 0
+  rewardsOnlyOnce: 1
+  rewards: []
+  shuffleQuestions: 0
+  shuffleChoices: 1
+  questions:
+  - type: 0
+    prompt: Is meester Michael de beste meester?
+    image: {fileID: 21300000, guid: bb188446e079e7a4483f3ea96f037627, type: 3}
+    choices:
+    - Ja
+    - Nee
+    correctChoiceIndex: 0
+    keepChoiceOrder: 0
+    acceptedAnswers: []
+    caseSensitive: 0
+    numberAnswer: 0
+    tolerance: 0
+    inputPlaceholder: 
+    hint: 
+    explanation: 
+  - type: 1
+    prompt: Hoe heet deze school?
+    image: {fileID: 21300000, guid: bb188446e079e7a4483f3ea96f037627, type: 3}
+    choices: []
+    correctChoiceIndex: 0
+    keepChoiceOrder: 0
+    acceptedAnswers:
+    - Voorhoute
+    caseSensitive: 1
+    numberAnswer: 0
+    tolerance: 0
+    inputPlaceholder: 
+    hint: 
+    explanation: 
+  - type: 2
+    prompt: Welk cijfer geef je deze school?
+    image: {fileID: 21300000, guid: 6b4376ba92180614bb0fdd0a403813eb, type: 3}
+    choices: []
+    correctChoiceIndex: 0
+    keepChoiceOrder: 0
+    acceptedAnswers: []
+    caseSensitive: 0
+    numberAnswer: 10
+    tolerance: 0
+    inputPlaceholder: 
+    hint: 
+    explanation: 
