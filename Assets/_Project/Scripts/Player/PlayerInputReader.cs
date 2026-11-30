@@ -13,6 +13,7 @@ namespace SchoolEscape.Player {
         private InputAction _sprint;
         private InputAction _jump;
         private InputAction _interact;
+        private InputAction _scroll;
 
         public Vector2 Move => _move.ReadValue<Vector2>();
         /// <summary>Mouse delta in pixels this frame (do NOT multiply by deltaTime).</summary>
@@ -21,6 +22,17 @@ namespace SchoolEscape.Player {
         public bool JumpPressed => _jump.WasPressedThisFrame();
         /// <summary>Used by the interaction system in Phase 2.</summary>
         public bool InteractPressed => _interact.WasPressedThisFrame();
+        /// <summary>Mouse wheel this frame (positive = up).</summary>
+        public float ScrollY => _scroll.ReadValue<Vector2>().y;
+
+        /// <summary>Returns 0..8 when number key 1..9 was pressed this frame, otherwise -1.</summary>
+        public int HotbarKeyPressedIndex() {
+            Keyboard kb = Keyboard.current;
+            if (kb == null) return -1;
+            for (int i = 0; i < 9; i++)
+                if (kb[(Key)((int)Key.Digit1 + i)].wasPressedThisFrame) return i;
+            return -1;
+        }
 
         private void Awake() {
             _move = new InputAction("Move", InputActionType.Value, expectedControlType: "Vector2");
@@ -35,6 +47,7 @@ namespace SchoolEscape.Player {
             _sprint = new InputAction("Sprint", InputActionType.Button, "<Keyboard>/leftShift");
             _jump = new InputAction("Jump", InputActionType.Button, "<Keyboard>/space");
             _interact = new InputAction("Interact", InputActionType.Button, "<Keyboard>/e");
+            _scroll = new InputAction("Scroll", InputActionType.Value, binding: "<Mouse>/scroll", expectedControlType: "Vector2");
         }
 
         private void OnEnable() {
@@ -43,6 +56,7 @@ namespace SchoolEscape.Player {
             _sprint.Enable();
             _jump.Enable();
             _interact.Enable();
+            _scroll.Enable();
         }
 
         private void OnDisable() {
@@ -51,6 +65,7 @@ namespace SchoolEscape.Player {
             _sprint.Disable();
             _jump.Disable();
             _interact.Disable();
+            _scroll.Disable();
         }
 
         private void OnDestroy() {
@@ -59,6 +74,7 @@ namespace SchoolEscape.Player {
             _sprint?.Dispose();
             _jump?.Dispose();
             _interact?.Dispose();
+            _scroll?.Dispose();
         }
     }
 }

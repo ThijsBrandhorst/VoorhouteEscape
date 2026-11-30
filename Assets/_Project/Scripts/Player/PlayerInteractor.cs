@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using SchoolEscape.Inventory;
 using SchoolEscape.Player;
 
 namespace SchoolEscape.Interaction {
@@ -28,6 +29,8 @@ namespace SchoolEscape.Interaction {
         public string CurrentPrompt { get; private set; } = string.Empty;
         public bool CurrentCanInteract { get; private set; }
         public bool IsBlocked => controlLock != null && controlLock.IsLocked;
+        /// <summary>The player's inventory (found automatically on the same object).</summary>
+        public PlayerInventory Inventory { get; private set; }
 
         /// <summary>Raised when something wants to tell the player something (e.g. "Deze deur is op slot").</summary>
         public event Action<string> FeedbackRequested;
@@ -38,6 +41,7 @@ namespace SchoolEscape.Interaction {
 
         private void Awake() {
             if (viewCamera == null) viewCamera = Camera.main;
+            Inventory = GetComponentInParent<PlayerInventory>();
             if (input == null || viewCamera == null) {
                 Debug.LogError("PlayerInteractor: Input and View Camera must be assigned.", this);
                 enabled = false;
