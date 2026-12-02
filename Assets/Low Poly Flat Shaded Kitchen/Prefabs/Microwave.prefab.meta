@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 7ce11ab05db00da49bd7b78075f357d7
+timeCreated: 1557704686
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 146135
+  packageName: Low Poly Flat Shaded Kitchen
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Flat Shaded Kitchen/Prefabs/Microwave.prefab
+  uploadId: 335389

@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: bf0c05bbd10cd6449a4fe12a89640db8
+timeCreated: 1557704673
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 146135
+  packageName: Low Poly Flat Shaded Kitchen
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Flat Shaded Kitchen/Prefabs/Pan.prefab
+  uploadId: 335389

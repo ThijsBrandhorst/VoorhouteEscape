@@ -1,0 +1,468 @@
+fileFormatVersion: 2
+guid: b854a0a51bd155147a40b5b1b206d097
+timeCreated: 1557696962
+licenseType: Store
+ModelImporter:
+  serializedVersion: 19
+  fileIDToRecycleName:
+    100000: cabinet_comparts
+    100002: cabinet_corner_mesh
+    100004: cabinet_corner_mesh1
+    100006: cabinet_drawers_mesh
+    100008: cabinet_drawers_mesh1
+    100010: cabinet_mesh
+    100012: cabinet_mesh1
+    100014: cabinet_mesh3
+    100016: cabinet_sink1
+    100018: ceiling_mesh
+    100020: chair2
+    100022: door_L_mesh
+    100024: door_L_mesh 1
+    100026: door_L_mesh 2
+    100028: door_L_mesh 3
+    100030: door_L_mesh1
+    100032: door_L_mesh2
+    100034: door_L_mesh3
+    100036: door_R_mesh
+    100038: door_R_mesh 1
+    100040: door_R_mesh 2
+    100042: door_R_mesh 3
+    100044: door_R_mesh1
+    100046: drawer_big_mesh
+    100048: drawer_big_mesh 1
+    100050: drawer_mesh
+    100052: drawer_mesh 1
+    100054: drawer_mesh1
+    100056: drawer_mesh1 1
+    100058: floor_mesh
+    100060: handle_mesh
+    100062: handle_mesh 1
+    100064: handle_mesh 10
+    100066: handle_mesh 11
+    100068: handle_mesh 2
+    100070: handle_mesh 3
+    100072: handle_mesh 4
+    100074: handle_mesh 5
+    100076: handle_mesh 6
+    100078: handle_mesh 7
+    100080: handle_mesh 8
+    100082: handle_mesh 9
+    100084: handle_mesh1
+    100086: handle_mesh1 1
+    100088: handle_mesh2
+    100090: handle_mesh2 1
+    100092: handle_mesh3
+    100094: handle_mesh3 1
+    100096: //RootNode
+    100098: microwave_door_mesh
+    100100: microwave_mesh
+    100102: pan
+    100104: room
+    100106: shelf0
+    100108: shelf1
+    100110: sink_mesh
+    100112: stove
+    100114: stove_hood
+    100116: table_mesh
+    100118: upper_cabinet_mesh
+    100120: upper_cabinet_mesh1
+    100122: walls
+    100124: window0_mesh
+    100126: window0_mesh1
+    100128: cabinet_comparts_mesh
+    100130: cabinet_L_mesh
+    100132: cabinet_R_mesh
+    100134: cabinet_sink_mesh
+    100136: chair_mesh
+    100138: pan_mesh
+    100140: shelf_mesh
+    100142: stove_hood_mesh
+    100144: stove_mesh
+    100146: upper_cabinet_L_mesh
+    100148: upper_cabinet_R_mesh
+    100150: walls_mesh
+    100152: window_mesh
+    100154: handle_mesh4
+    400000: cabinet_comparts
+    400002: cabinet_corner_mesh
+    400004: cabinet_corner_mesh1
+    400006: cabinet_drawers_mesh
+    400008: cabinet_drawers_mesh1
+    400010: cabinet_mesh
+    400012: cabinet_mesh1
+    400014: cabinet_mesh3
+    400016: cabinet_sink1
+    400018: ceiling_mesh
+    400020: chair2
+    400022: door_L_mesh
+    400024: door_L_mesh 1
+    400026: door_L_mesh 2
+    400028: door_L_mesh 3
+    400030: door_L_mesh1
+    400032: door_L_mesh2
+    400034: door_L_mesh3
+    400036: door_R_mesh
+    400038: door_R_mesh 1
+    400040: door_R_mesh 2
+    400042: door_R_mesh 3
+    400044: door_R_mesh1
+    400046: drawer_big_mesh
+    400048: drawer_big_mesh 1
+    400050: drawer_mesh
+    400052: drawer_mesh 1
+    400054: drawer_mesh1
+    400056: drawer_mesh1 1
+    400058: floor_mesh
+    400060: handle_mesh
+    400062: handle_mesh 1
+    400064: handle_mesh 10
+    400066: handle_mesh 11
+    400068: handle_mesh 2
+    400070: handle_mesh 3
+    400072: handle_mesh 4
+    400074: handle_mesh 5
+    400076: handle_mesh 6
+    400078: handle_mesh 7
+    400080: handle_mesh 8
+    400082: handle_mesh 9
+    400084: handle_mesh1
+    400086: handle_mesh1 1
+    400088: handle_mesh2
+    400090: handle_mesh2 1
+    400092: handle_mesh3
+    400094: handle_mesh3 1
+    400096: //RootNode
+    400098: microwave_door_mesh
+    400100: microwave_mesh
+    400102: pan
+    400104: room
+    400106: shelf0
+    400108: shelf1
+    400110: sink_mesh
+    400112: stove
+    400114: stove_hood
+    400116: table_mesh
+    400118: upper_cabinet_mesh
+    400120: upper_cabinet_mesh1
+    400122: walls
+    400124: window0_mesh
+    400126: window0_mesh1
+    400128: cabinet_comparts_mesh
+    400130: cabinet_L_mesh
+    400132: cabinet_R_mesh
+    400134: cabinet_sink_mesh
+    400136: chair_mesh
+    400138: pan_mesh
+    400140: shelf_mesh
+    400142: stove_hood_mesh
+    400144: stove_mesh
+    400146: upper_cabinet_L_mesh
+    400148: upper_cabinet_R_mesh
+    400150: walls_mesh
+    400152: window_mesh
+    400154: handle_mesh4
+    2300000: cabinet_comparts
+    2300002: cabinet_corner_mesh
+    2300004: cabinet_corner_mesh1
+    2300006: cabinet_drawers_mesh
+    2300008: cabinet_drawers_mesh1
+    2300010: cabinet_mesh
+    2300012: cabinet_mesh1
+    2300014: cabinet_mesh3
+    2300016: cabinet_sink1
+    2300018: ceiling_mesh
+    2300020: chair2
+    2300022: door_L_mesh
+    2300024: door_L_mesh 1
+    2300026: door_L_mesh 2
+    2300028: door_L_mesh 3
+    2300030: door_L_mesh1
+    2300032: door_L_mesh2
+    2300034: door_L_mesh3
+    2300036: door_R_mesh
+    2300038: door_R_mesh 1
+    2300040: door_R_mesh 2
+    2300042: door_R_mesh 3
+    2300044: door_R_mesh1
+    2300046: drawer_big_mesh
+    2300048: drawer_big_mesh 1
+    2300050: drawer_mesh
+    2300052: drawer_mesh 1
+    2300054: drawer_mesh1
+    2300056: drawer_mesh1 1
+    2300058: floor_mesh
+    2300060: handle_mesh
+    2300062: handle_mesh 1
+    2300064: handle_mesh 10
+    2300066: handle_mesh 11
+    2300068: handle_mesh 2
+    2300070: handle_mesh 3
+    2300072: handle_mesh 4
+    2300074: handle_mesh 5
+    2300076: handle_mesh 6
+    2300078: handle_mesh 7
+    2300080: handle_mesh 8
+    2300082: handle_mesh 9
+    2300084: handle_mesh1
+    2300086: handle_mesh1 1
+    2300088: handle_mesh2
+    2300090: handle_mesh2 1
+    2300092: handle_mesh3
+    2300094: handle_mesh3 1
+    2300096: microwave_door_mesh
+    2300098: microwave_mesh
+    2300100: pan
+    2300102: shelf0
+    2300104: shelf1
+    2300106: sink_mesh
+    2300108: stove
+    2300110: stove_hood
+    2300112: table_mesh
+    2300114: upper_cabinet_mesh
+    2300116: upper_cabinet_mesh1
+    2300118: walls
+    2300120: window0_mesh
+    2300122: window0_mesh1
+    2300124: cabinet_comparts_mesh
+    2300126: cabinet_L_mesh
+    2300128: cabinet_R_mesh
+    2300130: cabinet_sink_mesh
+    2300132: chair_mesh
+    2300134: pan_mesh
+    2300136: shelf_mesh
+    2300138: stove_hood_mesh
+    2300140: stove_mesh
+    2300142: upper_cabinet_L_mesh
+    2300144: upper_cabinet_R_mesh
+    2300146: walls_mesh
+    2300148: window_mesh
+    2300150: handle_mesh4
+    3300000: cabinet_comparts
+    3300002: cabinet_corner_mesh
+    3300004: cabinet_corner_mesh1
+    3300006: cabinet_drawers_mesh
+    3300008: cabinet_drawers_mesh1
+    3300010: cabinet_mesh
+    3300012: cabinet_mesh1
+    3300014: cabinet_mesh3
+    3300016: cabinet_sink1
+    3300018: ceiling_mesh
+    3300020: chair2
+    3300022: door_L_mesh
+    3300024: door_L_mesh 1
+    3300026: door_L_mesh 2
+    3300028: door_L_mesh 3
+    3300030: door_L_mesh1
+    3300032: door_L_mesh2
+    3300034: door_L_mesh3
+    3300036: door_R_mesh
+    3300038: door_R_mesh 1
+    3300040: door_R_mesh 2
+    3300042: door_R_mesh 3
+    3300044: door_R_mesh1
+    3300046: drawer_big_mesh
+    3300048: drawer_big_mesh 1
+    3300050: drawer_mesh
+    3300052: drawer_mesh 1
+    3300054: drawer_mesh1
+    3300056: drawer_mesh1 1
+    3300058: floor_mesh
+    3300060: handle_mesh
+    3300062: handle_mesh 1
+    3300064: handle_mesh 10
+    3300066: handle_mesh 11
+    3300068: handle_mesh 2
+    3300070: handle_mesh 3
+    3300072: handle_mesh 4
+    3300074: handle_mesh 5
+    3300076: handle_mesh 6
+    3300078: handle_mesh 7
+    3300080: handle_mesh 8
+    3300082: handle_mesh 9
+    3300084: handle_mesh1
+    3300086: handle_mesh1 1
+    3300088: handle_mesh2
+    3300090: handle_mesh2 1
+    3300092: handle_mesh3
+    3300094: handle_mesh3 1
+    3300096: microwave_door_mesh
+    3300098: microwave_mesh
+    3300100: pan
+    3300102: shelf0
+    3300104: shelf1
+    3300106: sink_mesh
+    3300108: stove
+    3300110: stove_hood
+    3300112: table_mesh
+    3300114: upper_cabinet_mesh
+    3300116: upper_cabinet_mesh1
+    3300118: walls
+    3300120: window0_mesh
+    3300122: window0_mesh1
+    3300124: cabinet_comparts_mesh
+    3300126: cabinet_L_mesh
+    3300128: cabinet_R_mesh
+    3300130: cabinet_sink_mesh
+    3300132: chair_mesh
+    3300134: pan_mesh
+    3300136: shelf_mesh
+    3300138: stove_hood_mesh
+    3300140: stove_mesh
+    3300142: upper_cabinet_L_mesh
+    3300144: upper_cabinet_R_mesh
+    3300146: walls_mesh
+    3300148: window_mesh
+    3300150: handle_mesh4
+    4300000: walls
+    4300002: window0_mesh
+    4300004: floor_mesh
+    4300006: ceiling_mesh
+    4300008: window0_mesh1
+    4300010: cabinet_mesh
+    4300012: door_L_mesh
+    4300014: handle_mesh
+    4300016: door_L_mesh1
+    4300018: handle_mesh
+    4300020: cabinet_mesh3
+    4300022: cabinet_drawers_mesh
+    4300024: drawer_big_mesh
+    4300026: handle_mesh3
+    4300028: drawer_mesh1
+    4300030: handle_mesh2
+    4300032: drawer_mesh
+    4300034: handle_mesh1
+    4300036: cabinet_mesh1
+    4300038: door_R_mesh
+    4300040: handle_mesh
+    4300042: microwave_mesh
+    4300044: microwave_door_mesh
+    4300046: shelf0
+    4300048: stove
+    4300050: stove_hood
+    4300052: table_mesh
+    4300054: chair2
+    4300056: pan
+    4300058: cabinet_drawers_mesh1
+    4300060: drawer_big_mesh
+    4300062: handle_mesh3
+    4300064: drawer_mesh1
+    4300066: handle_mesh2
+    4300068: drawer_mesh
+    4300070: handle_mesh1
+    4300072: shelf1
+    4300074: cabinet_corner_mesh
+    4300076: door_L_mesh
+    4300078: handle_mesh
+    4300080: door_R_mesh
+    4300082: handle_mesh
+    4300084: door_L_mesh2
+    4300086: handle_mesh
+    4300088: cabinet_comparts
+    4300090: door_L_mesh3
+    4300092: handle_mesh
+    4300094: upper_cabinet_mesh
+    4300096: door_R_mesh1
+    4300098: handle_mesh
+    4300100: upper_cabinet_mesh1
+    4300102: cabinet_sink1
+    4300104: sink_mesh
+    4300106: door_R_mesh
+    4300108: handle_mesh
+    4300110: door_L_mesh
+    4300112: handle_mesh
+    4300114: cabinet_corner_mesh1
+    4300116: door_L_mesh
+    4300118: handle_mesh
+    4300120: door_R_mesh
+    4300122: handle_mesh
+    4300124: walls_mesh
+    4300126: cabinet_L_mesh
+    4300128: cabinet_R_mesh
+    4300130: upper_cabinet_R_mesh
+    4300132: upper_cabinet_L_mesh
+    4300134: cabinet_comparts_mesh
+    4300136: cabinet_sink_mesh
+    4300138: shelf_mesh
+    4300140: stove_mesh
+    4300142: stove_hood_mesh
+    4300144: chair_mesh
+    4300146: pan_mesh
+    4300148: window_mesh
+    4300150: handle_mesh4
+  materials:
+    importMaterials: 1
+    materialName: 1
+    materialSearch: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    rigImportErrors: 
+    rigImportWarnings: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 107
+    meshCompression: 0
+    addColliders: 0
+    importBlendShapes: 1
+    swapUVChannels: 0
+    generateSecondaryUV: 1
+    useFileUnits: 0
+    optimizeMeshForGPU: 1
+    keepQuads: 0
+    weldVertices: 1
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+  importAnimation: 0
+  copyAvatar: 0
+  humanDescription:
+    serializedVersion: 2
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    rootMotionBoneName: 
+    rootMotionBoneRotation: {x: 0, y: 0, z: 0, w: 1}
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  animationType: 0
+  humanoidOversampling: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 146135
+  packageName: Low Poly Flat Shaded Kitchen
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Flat Shaded Kitchen/Models/lp_flat_shaded_kitchen.fbx
+  uploadId: 335389

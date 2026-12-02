@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 8329e8c968e5d314083cb7e5c68e09b0
+timeCreated: 1557704887
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 146135
+  packageName: Low Poly Flat Shaded Kitchen
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Flat Shaded Kitchen/Prefabs/CabinetCompartments.prefab
+  uploadId: 335389
