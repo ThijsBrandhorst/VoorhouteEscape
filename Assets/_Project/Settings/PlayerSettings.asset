@@ -17,7 +17,7 @@ MonoBehaviour:
   acceleration: 30
   deceleration: 35
   airControl: 0.35
-  jumpHeight: 1.1
+  jumpHeight: 0
   gravity: 20
   terminalVelocity: 40
   groundStickVelocity: 2
@@ -44,7 +44,7 @@ MonoBehaviour:
   maxLandingImpactSpeed: 18
   landingSpringStiffness: 80
   landingSpringDamping: 12
-  staminaEnabled: 0
+  staminaEnabled: 1
   maxStamina: 100
   staminaDrainPerSecond: 25
   staminaRegenPerSecond: 18
