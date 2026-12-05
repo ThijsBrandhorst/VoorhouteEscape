@@ -2,8 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace SchoolEscape.Stealth
-{
+namespace SchoolEscape.Stealth {
     /// <summary>
     /// Tracks how suspicious the school supervisor is of the player (0 .. Caught threshold).
     /// Phase 1 sources: restricted zones and running in high-supervision zones.
@@ -11,8 +10,7 @@ namespace SchoolEscape.Stealth
     /// Place on the "StealthSystems" object.
     /// </summary>
     [AddComponentMenu("School Escape/Stealth/Suspicion Manager")]
-    public sealed class SuspicionManager : MonoBehaviour
-    {
+    public sealed class SuspicionManager : MonoBehaviour {
         [SerializeField] private SuspicionSettings settings;
         [SerializeField] private ZoneManager zoneManager;
         [SerializeField] private PlayerStealthTarget player;
@@ -32,6 +30,8 @@ namespace SchoolEscape.Stealth
         public float Normalized => settings != null ? Mathf.Clamp01(_value / settings.CaughtThreshold) : 0f;
         public SuspicionLevel Level { get; private set; }
         public Vector3 LastSuspiciousPosition { get; private set; }
+        /// <summary>The supervisor that caught the player (set by TriggerCaught).</summary>
+        public Transform Catcher { get; private set; }
 
         /// <summary>Raised whenever the value changes noticeably.</summary>
         public event Action<float> ValueChanged;
@@ -39,13 +39,13 @@ namespace SchoolEscape.Stealth
         /// <summary>Raised for discrete suspicious events (not for the continuous per-second gain). The supervisor subscribes here.</summary>
         public event Action<SuspicionReport> Reported;
         public event Action PlayerCaught;
+        /// <summary>Raised after the caught sequence moved the player. Supervisors reset themselves on this.</summary>
+        public event Action PlayerRespawned;
 
-        private void Awake()
-        {
+        private void Awake() {
             if (zoneManager == null) zoneManager = FindFirstObjectByType<ZoneManager>();
             if (player == null) player = FindFirstObjectByType<PlayerStealthTarget>();
-            if (settings == null)
-            {
+            if (settings == null) {
                 Debug.LogError("SuspicionManager: no SuspicionSettings assigned.", this);
                 enabled = false;
                 return;
@@ -54,22 +54,19 @@ namespace SchoolEscape.Stealth
             if (player == null) Debug.LogWarning("SuspicionManager: no PlayerStealthTarget found.", this);
         }
 
-        private void OnEnable()
-        {
+        private void OnEnable() {
             if (zoneManager == null) return;
             zoneManager.ZoneEntered += OnZoneEntered;
             zoneManager.CurrentZoneChanged += OnCurrentZoneChanged;
         }
 
-        private void OnDisable()
-        {
+        private void OnDisable() {
             if (zoneManager == null) return;
             zoneManager.ZoneEntered -= OnZoneEntered;
             zoneManager.CurrentZoneChanged -= OnCurrentZoneChanged;
         }
 
-        private void Update()
-        {
+        private void Update() {
             float dt = Time.deltaTime;
             if (dt <= 0f || _caught) return;
 
@@ -81,8 +78,7 @@ namespace SchoolEscape.Stealth
         // ------------------------------------------------------------ Public API
 
         /// <summary>Adds suspicion from a discrete event and notifies listeners (e.g. the supervisor).</summary>
-        public void AddSuspicion(float amount, SuspicionSource source, Vector3 position)
-        {
+        public void AddSuspicion(float amount, SuspicionSource source, Vector3 position) {
             if (!enabled || amount <= 0f || _caught) return;
             amount *= settings.GetProfile(difficulty).gainMultiplier;
             LastSuspiciousPosition = position;
@@ -90,37 +86,42 @@ namespace SchoolEscape.Stealth
             Reported?.Invoke(new SuspicionReport(amount, source, position));
         }
 
-        public void ReduceSuspicion(float amount)
-        {
+        /// <summary>Gradual gain (for example while being seen). Does not raise Reported, so listeners are not spammed.</summary>
+        public void AddContinuousSuspicion(float amount, Vector3 position) {
+            if (!enabled || amount <= 0f || _caught) return;
+            LastSuspiciousPosition = position;
+            ApplyGain(amount * settings.GetProfile(difficulty).gainMultiplier);
+        }
+
+        public void NotifyPlayerRespawned() => PlayerRespawned?.Invoke();
+
+        public void ReduceSuspicion(float amount) {
             if (_caught || amount <= 0f) return;
             SetValue(_value - amount);
         }
 
         /// <summary>Raises suspicion to at least the start of a level (e.g. when the supervisor hears something).</summary>
-        public void RaiseToAtLeast(SuspicionLevel level)
-        {
+        public void RaiseToAtLeast(SuspicionLevel level) {
             if (_caught || level == SuspicionLevel.Caught) return;
             float target = settings.ThresholdFor(level) + 0.01f;
-            if (_value < target)
-            {
+            if (_value < target) {
                 _lastGainTime = Time.time;
                 SetValue(target);
             }
         }
 
         /// <summary>Called by the supervisor / caught handler (later phases). Only this puts the player into 'Caught'.</summary>
-        public void TriggerCaught()
-        {
+        public void TriggerCaught(Transform catcher = null) {
             if (_caught) return;
             _caught = true;
+            Catcher = catcher;
             _value = settings.CaughtThreshold;
             ChangeLevel(SuspicionLevel.Caught);
             ValueChanged?.Invoke(_value);
             PlayerCaught?.Invoke();
         }
 
-        public void ResetSuspicion()
-        {
+        public void ResetSuspicion() {
             _caught = false;
             _value = 0f;
             _zoneTime = 0f;
@@ -130,8 +131,7 @@ namespace SchoolEscape.Stealth
         }
 
         /// <summary>While anything blocks decay (supervisor sees the player, is searching...), suspicion will not fall.</summary>
-        public void SetDecayBlocked(object owner, bool blocked)
-        {
+        public void SetDecayBlocked(object owner, bool blocked) {
             if (owner == null) return;
             if (blocked) _decayBlockers.Add(owner);
             else _decayBlockers.Remove(owner);
@@ -141,8 +141,7 @@ namespace SchoolEscape.Stealth
 
         // ------------------------------------------------------------ Internals
 
-        private void OnZoneEntered(SchoolZone zone)
-        {
+        private void OnZoneEntered(SchoolZone zone) {
             float impulse = 0f;
             SuspicionSource source = SuspicionSource.EnteredRestrictedArea;
             if (zone.Type == ZoneType.Restricted) impulse = settings.EnterRestrictedImpulse;
@@ -157,15 +156,13 @@ namespace SchoolEscape.Stealth
 
         private void OnCurrentZoneChanged(SchoolZone previous, SchoolZone current) => _zoneTime = 0f;
 
-        private void TickZone(SchoolZone zone, float dt)
-        {
+        private void TickZone(SchoolZone zone, float dt) {
             if (zone == null || player == null) return;
             _zoneTime += dt;
 
             float rate = 0f;
             SuspicionSource source = SuspicionSource.InRestrictedArea;
-            switch (zone.Type)
-            {
+            switch (zone.Type) {
                 case ZoneType.Restricted:
                     if (_zoneTime >= settings.RestrictedGraceSeconds) rate = settings.RestrictedGainPerSecond;
                     break;
@@ -181,8 +178,7 @@ namespace SchoolEscape.Stealth
             ApplyGain(amount);
         }
 
-        private void TickDecay(SchoolZone zone, float dt)
-        {
+        private void TickDecay(SchoolZone zone, float dt) {
             if (_value <= 0f || _decayBlockers.Count > 0) return;
             // No falling while the player is still in a restricted room.
             if (zone != null && zone.Type == ZoneType.Restricted) return;
@@ -194,15 +190,13 @@ namespace SchoolEscape.Stealth
             SetValue(_value - settings.DecayPerSecond * profile.decayMultiplier * multiplier * dt);
         }
 
-        private void ApplyGain(float amount)
-        {
+        private void ApplyGain(float amount) {
             _lastGainTime = Time.time;
             SetValue(_value + amount);
         }
 
         // Automatic suspicion tops out just below 'Caught'; only TriggerCaught() goes beyond.
-        private void SetValue(float newValue)
-        {
+        private void SetValue(float newValue) {
             float max = settings.CaughtThreshold - 0.01f;
             newValue = Mathf.Clamp(newValue, 0f, max);
             if (Mathf.Abs(newValue - _value) < 0.0001f) return;
@@ -212,8 +206,7 @@ namespace SchoolEscape.Stealth
             ValueChanged?.Invoke(_value);
         }
 
-        private void UpdateLevel()
-        {
+        private void UpdateLevel() {
             SuspicionLevel raw = SuspicionLevel.Calm;
             if (_value >= settings.SearchingThreshold) raw = SuspicionLevel.Searching;
             else if (_value >= settings.SuspiciousThreshold) raw = SuspicionLevel.Suspicious;
@@ -223,8 +216,7 @@ namespace SchoolEscape.Stealth
             else if (raw < Level && _value < settings.ThresholdFor(Level) - settings.LevelHysteresis) ChangeLevel(raw);
         }
 
-        private void ChangeLevel(SuspicionLevel newLevel)
-        {
+        private void ChangeLevel(SuspicionLevel newLevel) {
             if (newLevel == Level) return;
             SuspicionLevel old = Level;
             Level = newLevel;
