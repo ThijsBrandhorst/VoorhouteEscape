@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 1753c684bf243104ba47f9fb18d8fefd
+timeCreated: 1557704835
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 146135
+  packageName: Low Poly Flat Shaded Kitchen
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Flat Shaded Kitchen/Prefabs/CabinetDrawers.prefab
+  uploadId: 335389

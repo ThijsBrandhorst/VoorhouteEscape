@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: b9b7818b5707ad74690b6209c2967f2b
+timeCreated: 1557704658
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 100100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 146135
+  packageName: Low Poly Flat Shaded Kitchen
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Flat Shaded Kitchen/Prefabs/Shelf.prefab
+  uploadId: 335389

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02297e0963bfdb54b9daff6a847b1bad, type: 3}
+  m_Name: SupervisorDialogue
+  m_EditorClassIdentifier: 
+  speakerName: Toezichthouder
+  noticed:
+  - Hm? Wat was dat?
+  - "H\xE9, is daar iemand?"
+  investigating:
+  - Ik ga even kijken...
+  - Dat klonk niet goed.
+  searching:
+  - Ik weet dat er iemand is!
+  - Kom maar tevoorschijn!
+  spotted:
+  - "H\xE9! Wat doe jij hier nog?"
+  - Stop! De school is al gesloten!
+  - Deze gang is niet toegankelijk!
+  gaveUp:
+  - Ik dacht dat iedereen al naar huis was.
+  - Vreemd... Ik loop maar weer verder.

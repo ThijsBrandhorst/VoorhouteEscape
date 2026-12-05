@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dc47529294b73a48803d210d30eecb7, type: 3}
+  m_Name: SuspicionSettings
+  m_EditorClassIdentifier: 
+  alertThreshold: 15
+  suspiciousThreshold: 40
+  searchingThreshold: 70
+  caughtThreshold: 100
+  levelHysteresis: 3
+  restrictedGraceSeconds: 2
+  restrictedGainPerSecond: 5
+  highSupervisionSprintGainPerSecond: 6
+  highSupervisionIdleGainPerSecond: 0
+  enterRestrictedImpulse: 8
+  enterHighSupervisionImpulse: 0
+  reentryImpulseCooldown: 10
+  decayPerSecond: 4
+  decayDelaySeconds: 2.5
+  safeZoneDecayMultiplier: 3
+  profiles:
+  - gainMultiplier: 0.7
+    decayMultiplier: 1.5
+    decayDelayMultiplier: 0.75
+  - gainMultiplier: 1
+    decayMultiplier: 1
+    decayDelayMultiplier: 1
+  - gainMultiplier: 1.3
+    decayMultiplier: 0.7
+    decayDelayMultiplier: 1.25

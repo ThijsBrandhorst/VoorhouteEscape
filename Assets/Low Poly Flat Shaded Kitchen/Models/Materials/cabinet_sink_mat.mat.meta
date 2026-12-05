@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: ebbaba3496ba56d4ab6f5d3b1e286e5e
+timeCreated: 1557697230
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 146135
+  packageName: Low Poly Flat Shaded Kitchen
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Flat Shaded Kitchen/Models/Materials/cabinet_sink_mat.mat
+  uploadId: 335389

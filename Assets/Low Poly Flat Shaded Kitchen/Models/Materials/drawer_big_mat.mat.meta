@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 528aac9d21b48f347b448099e79615de
+timeCreated: 1557697229
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 146135
+  packageName: Low Poly Flat Shaded Kitchen
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Flat Shaded Kitchen/Models/Materials/drawer_big_mat.mat
+  uploadId: 335389

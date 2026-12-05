@@ -30,6 +30,18 @@ namespace SchoolEscape.Player {
         /// <summary>For the options menu. 1 = default sensitivity.</summary>
         public void SetSensitivityMultiplier(float multiplier) => _sensitivityMultiplier = Mathf.Max(0f, multiplier);
 
+        /// <summary>Current horizontal angle in degrees.</summary>
+        public float Yaw => yawRoot.eulerAngles.y;
+        /// <summary>Current vertical angle in degrees (positive = looking down).</summary>
+        public float Pitch => _pitch;
+
+        /// <summary>Sets where the player looks (used by cutscenes and the caught sequence).</summary>
+        public void SetLookRotation(float yaw, float pitch) {
+            yawRoot.rotation = Quaternion.Euler(0f, yaw, 0f);
+            _pitch = Mathf.Clamp(pitch, -settings.MaxLookAngle, settings.MaxLookAngle);
+            pitchPivot.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
+        }
+
         private void Update() {
             if (controlLock != null && controlLock.IsLocked) {
                 _wasLocked = true;

@@ -14,6 +14,7 @@ namespace SchoolEscape.Player {
         private InputAction _jump;
         private InputAction _interact;
         private InputAction _scroll;
+        private InputAction _flashlight;
 
         public Vector2 Move => _move.ReadValue<Vector2>();
         /// <summary>Mouse delta in pixels this frame (do NOT multiply by deltaTime).</summary>
@@ -24,6 +25,7 @@ namespace SchoolEscape.Player {
         public bool InteractPressed => _interact.WasPressedThisFrame();
         /// <summary>Mouse wheel this frame (positive = up).</summary>
         public float ScrollY => _scroll.ReadValue<Vector2>().y;
+        public bool FlashlightPressed => _flashlight.WasPressedThisFrame();
 
         /// <summary>Returns 0..8 when number key 1..9 was pressed this frame, otherwise -1.</summary>
         public int HotbarKeyPressedIndex() {
@@ -48,6 +50,7 @@ namespace SchoolEscape.Player {
             _jump = new InputAction("Jump", InputActionType.Button, "<Keyboard>/space");
             _interact = new InputAction("Interact", InputActionType.Button, "<Keyboard>/e");
             _scroll = new InputAction("Scroll", InputActionType.Value, binding: "<Mouse>/scroll", expectedControlType: "Vector2");
+            _flashlight = new InputAction("Flashlight", InputActionType.Button, "<Keyboard>/f");
         }
 
         private void OnEnable() {
@@ -57,6 +60,7 @@ namespace SchoolEscape.Player {
             _jump.Enable();
             _interact.Enable();
             _scroll.Enable();
+            _flashlight.Enable();
         }
 
         private void OnDisable() {
@@ -66,6 +70,7 @@ namespace SchoolEscape.Player {
             _jump.Disable();
             _interact.Disable();
             _scroll.Disable();
+            _flashlight.Disable();
         }
 
         private void OnDestroy() {
@@ -75,6 +80,7 @@ namespace SchoolEscape.Player {
             _jump?.Dispose();
             _interact?.Dispose();
             _scroll?.Dispose();
+            _flashlight?.Dispose();
         }
     }
 }

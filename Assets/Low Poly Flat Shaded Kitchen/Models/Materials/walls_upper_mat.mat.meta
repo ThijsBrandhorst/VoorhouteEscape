@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: e320570198b2ad1429f49b01a92ae361
+timeCreated: 1557697229
+licenseType: Store
+NativeFormatImporter:
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 146135
+  packageName: Low Poly Flat Shaded Kitchen
+  packageVersion: 1.0
+  assetPath: Assets/Low Poly Flat Shaded Kitchen/Models/Materials/walls_upper_mat.mat
+  uploadId: 335389

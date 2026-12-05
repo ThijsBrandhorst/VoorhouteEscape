@@ -15,15 +15,15 @@ MonoBehaviour:
   itemId: Key1
   displayName: Voorwerp
   description: 
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 6b4376ba92180614bb0fdd0a403813eb, type: 3}
   category: 0
-  isConsumable: 0
+  isConsumable: 1
   canStack: 0
   maxStack: 1
   allowDuplicates: 0
-  worldPrefab: {fileID: 0}
+  worldPrefab: {fileID: 1930125013191846, guid: b2a695e06c2e5b2479e979dd3b2197e8, type: 3}
   placeholderColor: {r: 1, g: 0.85, b: 0.2, a: 1}
-  heldPrefab: {fileID: 0}
-  heldLocalPosition: {x: 0, y: 0, z: 0}
-  heldLocalEuler: {x: 0, y: 0, z: 0}
+  heldPrefab: {fileID: 1930125013191846, guid: b2a695e06c2e5b2479e979dd3b2197e8, type: 3}
+  heldLocalPosition: {x: 0.056, y: -0.174, z: -0.188}
+  heldLocalEuler: {x: -41.26, y: 99.675, z: 84.663}
   heldLocalScale: {x: 1, y: 1, z: 1}
