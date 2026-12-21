@@ -36,7 +36,7 @@ namespace SchoolEscape.NPC {
         private readonly SupervisorStateMachine _machine = new SupervisorStateMachine();
         private Vector3 _homePosition;
         private Quaternion _homeRotation;
-        private bool _hasSpeedParam, _hasChasingParam;
+        private bool _hasSpeedParam, _hasChasingParam, _externalAnimator;
 
         public SupervisorSettings Settings => settings;
         public PatrolRoute Route => patrolRoute;
@@ -57,6 +57,7 @@ namespace SchoolEscape.NPC {
         public Vector3 InvestigationPoint { get; set; }
         public Vector3 SearchCenter { get; set; }
         public SupervisorStateKind CurrentKind => _machine.Current != null ? _machine.Current.Kind : SupervisorStateKind.Idle;
+        public bool IsLookingAround => _machine.Current != null && _machine.Current.IsLookingAround;
 
         public event Action<SupervisorStateKind, SupervisorStateKind> StateChanged;
 
@@ -99,7 +100,9 @@ namespace SchoolEscape.NPC {
             Chase = new ChaseState(this);
             Catch = new CatchState(this);
 
-            if (animator != null) {
+            // When a SupervisorAnimator is present it drives the Animator, so this basic hook stays out of the way.
+            _externalAnimator = GetComponent<SupervisorAnimator>() != null;
+            if (animator != null && !_externalAnimator) {
                 foreach (AnimatorControllerParameter p in animator.parameters) {
                     if (p.name == speedParameter && p.type == AnimatorControllerParameterType.Float) _hasSpeedParam = true;
                     if (p.name == chasingParameter && p.type == AnimatorControllerParameterType.Bool) _hasChasingParam = true;
@@ -260,7 +263,7 @@ namespace SchoolEscape.NPC {
         }
 
         private void UpdateAnimator() {
-            if (animator == null) return;
+            if (animator == null || _externalAnimator) return;
             if (_hasSpeedParam) animator.SetFloat(speedParameter, Mathf.Clamp01(Agent.velocity.magnitude / Mathf.Max(0.1f, settings.ChaseSpeed)));
             if (_hasChasingParam) animator.SetBool(chasingParameter, CurrentKind == SupervisorStateKind.Chase);
         }

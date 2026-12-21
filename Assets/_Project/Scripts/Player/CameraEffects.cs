@@ -1,14 +1,12 @@
 using UnityEngine;
 
-namespace SchoolEscape.Player
-{
+namespace SchoolEscape.Player {
     /// <summary>
     /// Extra movement visuals on the camera: sprint FOV kick, strafe roll and a subtle idle breathing sway.
     /// Place on the Main Camera (child of CameraBob). Only reads from PlayerMotor.
     /// </summary>
     [RequireComponent(typeof(Camera))]
-    public sealed class CameraEffects : MonoBehaviour
-    {
+    public sealed class CameraEffects : MonoBehaviour {
         [SerializeField] private PlayerMotor motor;
         [SerializeField] private PlayerSettings settings;
         [SerializeField] private Camera targetCamera;
@@ -17,6 +15,8 @@ namespace SchoolEscape.Player
         [Tooltip("Extra field of view (degrees) at full sprint speed.")]
         [SerializeField, Min(0f)] private float sprintFovBoost = 8f;
         [SerializeField, Min(0.1f)] private float fovSmoothing = 8f;
+        [Tooltip("Length of a one-shot FOV punch (see PunchFov), e.g. when the supervisor spots you.")]
+        [SerializeField, Min(0.05f)] private float punchDuration = 0.45f;
 
         [Header("Strafe roll")]
         [Tooltip("Camera tilt in degrees when strafing.")]
@@ -30,14 +30,20 @@ namespace SchoolEscape.Player
         private float _baseFov;
         private float _roll;
         private bool _effectsEnabled = true;
+        private float _punchAmount;
+        private float _punchTime = 99f;
 
         public void SetEffectsEnabled(bool value) => _effectsEnabled = value;
 
-        private void Awake()
-        {
+        /// <summary>Short zoom 'pop' of the field of view. Hook it to SupervisorBrain > On Spotted (try 10).</summary>
+        public void PunchFov(float extraDegrees) {
+            _punchAmount = extraDegrees;
+            _punchTime = 0f;
+        }
+
+        private void Awake() {
             if (targetCamera == null) targetCamera = GetComponent<Camera>();
-            if (motor == null || settings == null)
-            {
+            if (motor == null || settings == null) {
                 Debug.LogError("CameraEffects: Motor and Settings must be assigned.", this);
                 enabled = false;
                 return;
@@ -45,13 +51,11 @@ namespace SchoolEscape.Player
             _baseFov = targetCamera.fieldOfView;
         }
 
-        private void LateUpdate()
-        {
+        private void LateUpdate() {
             float dt = Time.deltaTime;
             if (dt <= 0f) return;
 
-            if (!_effectsEnabled)
-            {
+            if (!_effectsEnabled) {
                 targetCamera.fieldOfView = Mathf.Lerp(targetCamera.fieldOfView, _baseFov, 1f - Mathf.Exp(-fovSmoothing * dt));
                 transform.localRotation = Quaternion.identity;
                 _roll = 0f;
@@ -63,6 +67,9 @@ namespace SchoolEscape.Player
             // FOV kick
             float sprintAmount = motor.IsSprinting ? Mathf.InverseLerp(settings.WalkSpeed, settings.SprintSpeed, speed) : 0f;
             float targetFov = _baseFov + sprintFovBoost * sprintAmount;
+            _punchTime += dt;
+            float punchK = Mathf.Clamp01(_punchTime / punchDuration);
+            targetFov += _punchAmount * (1f - punchK) * (1f - punchK);
             targetCamera.fieldOfView = Mathf.Lerp(targetCamera.fieldOfView, targetFov, 1f - Mathf.Exp(-fovSmoothing * dt));
 
             // Strafe roll

@@ -120,6 +120,7 @@ namespace SchoolEscape.EditorTools {
             if (route != null) SetRef(brain, "patrolRoute", route);
 
             root.AddComponent<SupervisorDoorHandler>();
+            root.AddComponent<SupervisorAnimator>();
             var barks = root.AddComponent<SupervisorBarks>();
             SetRef(barks, "brain", brain);
             SetRef(barks, "dialogue", dialogue);

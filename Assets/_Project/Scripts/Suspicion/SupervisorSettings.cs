@@ -2,11 +2,9 @@ using System;
 using UnityEngine;
 using SchoolEscape.Stealth;
 
-namespace SchoolEscape.NPC
-{
+namespace SchoolEscape.NPC {
     [Serializable]
-    public struct LevelReaction
-    {
+    public struct LevelReaction {
         [Tooltip("Multiplies the supervisor's speed at this suspicion level.")]
         public float speedMultiplier;
         [Tooltip("Multiplies the vision range at this suspicion level.")]
@@ -14,8 +12,7 @@ namespace SchoolEscape.NPC
         [Tooltip("Multiplies how fast the supervisor notices you at this suspicion level.")]
         public float awarenessMultiplier;
 
-        public LevelReaction(float speed, float vision, float awareness)
-        {
+        public LevelReaction(float speed, float vision, float awareness) {
             speedMultiplier = speed;
             visionRangeMultiplier = vision;
             awarenessMultiplier = awareness;
@@ -23,16 +20,14 @@ namespace SchoolEscape.NPC
     }
 
     [Serializable]
-    public struct SupervisorDifficulty
-    {
+    public struct SupervisorDifficulty {
         public float speedMultiplier;
         public float visionMultiplier;
         public float awarenessMultiplier;
         [Tooltip("Multiplies how long the supervisor keeps chasing without seeing you. Lower = easier.")]
         public float loseSightMultiplier;
 
-        public SupervisorDifficulty(float speed, float vision, float awareness, float loseSight)
-        {
+        public SupervisorDifficulty(float speed, float vision, float awareness, float loseSight) {
             speedMultiplier = speed;
             visionMultiplier = vision;
             awarenessMultiplier = awareness;
@@ -45,8 +40,7 @@ namespace SchoolEscape.NPC
     /// Several supervisors can share one asset or have their own.
     /// </summary>
     [CreateAssetMenu(fileName = "SupervisorSettings", menuName = "School Escape/NPC/Supervisor Settings")]
-    public sealed class SupervisorSettings : ScriptableObject
-    {
+    public sealed class SupervisorSettings : ScriptableObject {
         [Header("Speeds (metres per second). Player walks 4, sprints 6.5")]
         [SerializeField, Min(0.1f)] private float patrolSpeed = 1.6f;
         [SerializeField, Min(0.1f)] private float investigateSpeed = 2.2f;
@@ -86,8 +80,15 @@ namespace SchoolEscape.NPC
         [Tooltip("Distance at which the supervisor stops you.")]
         [SerializeField, Min(0.5f)] private float catchDistance = 1.8f;
 
+        [Header("Reactions")]
+        [Tooltip("When the supervisor spots you he stops, turns to you and reacts (shout/point animation) for this long before running. 0 = runs immediately.")]
+        [SerializeField, Min(0f)] private float spottedPauseSeconds = 0.9f;
+        [Tooltip("Degrees per second he turns on the spot while pausing during a search. 0 = no turning (use a look-around animation instead).")]
+        [SerializeField, Min(0f)] private float searchTurnSpeed = 70f;
+
         [Header("Reaction per suspicion level (order: Calm, Alert, Suspicious, Searching, Caught)")]
-        [SerializeField] private LevelReaction[] reactions =
+        [SerializeField]
+        private LevelReaction[] reactions =
         {
             new LevelReaction(1f, 1f, 1f),
             new LevelReaction(1f, 1.05f, 1.2f),
@@ -97,7 +98,8 @@ namespace SchoolEscape.NPC
         };
 
         [Header("Difficulty (order: Easy, Normal, Challenging)")]
-        [SerializeField] private SupervisorDifficulty[] difficulties =
+        [SerializeField]
+        private SupervisorDifficulty[] difficulties =
         {
             new SupervisorDifficulty(0.85f, 0.8f, 0.75f, 0.75f),
             new SupervisorDifficulty(1f, 1f, 1f, 1f),
@@ -127,15 +129,15 @@ namespace SchoolEscape.NPC
         public float LoseSightSeconds => loseSightSeconds;
         public float ChaseRepathInterval => chaseRepathInterval;
         public float CatchDistance => catchDistance;
+        public float SpottedPauseSeconds => spottedPauseSeconds;
+        public float SearchTurnSpeed => searchTurnSpeed;
 
-        public LevelReaction GetReaction(SuspicionLevel level)
-        {
+        public LevelReaction GetReaction(SuspicionLevel level) {
             int i = (int)level;
             return reactions != null && i < reactions.Length ? reactions[i] : new LevelReaction(1f, 1f, 1f);
         }
 
-        public SupervisorDifficulty GetDifficulty(StealthDifficulty difficulty)
-        {
+        public SupervisorDifficulty GetDifficulty(StealthDifficulty difficulty) {
             int i = (int)difficulty;
             return difficulties != null && i < difficulties.Length ? difficulties[i] : new SupervisorDifficulty(1f, 1f, 1f, 1f);
         }

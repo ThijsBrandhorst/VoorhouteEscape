@@ -18,6 +18,7 @@ namespace SchoolEscape.NPC {
 
         public PatrolState(SupervisorBrain brain) : base(brain) { }
         public override SupervisorStateKind Kind => SupervisorStateKind.Patrol;
+        public override bool IsLookingAround => _waiting;
 
         public override void Enter() => Restart();
 
@@ -90,6 +91,7 @@ namespace SchoolEscape.NPC {
 
         public InvestigateState(SupervisorBrain brain) : base(brain) { }
         public override SupervisorStateKind Kind => SupervisorStateKind.Investigate;
+        public override bool IsLookingAround => _looking;
 
         public override void Enter() => Retarget();
 
@@ -126,6 +128,7 @@ namespace SchoolEscape.NPC {
 
         public SearchState(SupervisorBrain brain) : base(brain) { }
         public override SupervisorStateKind Kind => SupervisorStateKind.Search;
+        public override bool IsLookingAround => _pause > 0f;
         public override bool BlocksSuspicionDecay => true;
 
         public override void Enter() {
@@ -151,7 +154,7 @@ namespace SchoolEscape.NPC {
 
             if (_pause > 0f) {
                 _pause -= dt;
-                Brain.transform.Rotate(0f, 70f * dt, 0f);
+                Brain.transform.Rotate(0f, Brain.Settings.SearchTurnSpeed * dt, 0f);
                 if (_pause <= 0f) PickPoint();
                 return;
             }
@@ -166,6 +169,7 @@ namespace SchoolEscape.NPC {
     public sealed class ChaseState : SupervisorState {
         private float _lostTime;
         private float _repath;
+        private float _pause;
 
         public ChaseState(SupervisorBrain brain) : base(brain) { }
         public override SupervisorStateKind Kind => SupervisorStateKind.Chase;
@@ -174,6 +178,8 @@ namespace SchoolEscape.NPC {
         public override void Enter() {
             _lostTime = 0f;
             _repath = 0f;
+            _pause = Brain.Settings.SpottedPauseSeconds;
+            if (_pause > 0f) Brain.Stop();
             Brain.SetSpeed(Brain.Settings.ChaseSpeed);
             if (Brain.Suspicion != null) Brain.Suspicion.RaiseToAtLeast(SuspicionLevel.Searching);
             Brain.NotifySpotted();
@@ -190,6 +196,13 @@ namespace SchoolEscape.NPC {
             flat.y = 0f;
             if (flat.magnitude <= Brain.Settings.CatchDistance && !player.IsHidden) {
                 Brain.GoTo(Brain.Catch);
+                return;
+            }
+
+            // The short 'spotted' moment: stops, turns to the player and reacts before running.
+            if (_pause > 0f) {
+                _pause -= dt;
+                Brain.FaceTowards(player.Position, 480f);
                 return;
             }
 
