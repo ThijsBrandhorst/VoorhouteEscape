@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be4295b3e944cf4479efb2e91cf0c8cc, type: 3}
+  m_Name: ObjectiveChain
+  m_EditorClassIdentifier: 
+  sequential: 1
+  objectives:
+  - {fileID: 11400000, guid: c073655ac3737754a9ac791f7aee6c89, type: 2}
+  - {fileID: 11400000, guid: 0b96a76df31c7c44aa7146edb101e904, type: 2}
+  - {fileID: 11400000, guid: 0be407a6a3e12a945af340b2425da597, type: 2}
+  - {fileID: 11400000, guid: 3b3046a4fa4dc834d823e26ef2b40317, type: 2}
+  finishedMessage: Alle doelen gehaald!
+  allCompletedChannel: {fileID: 0}

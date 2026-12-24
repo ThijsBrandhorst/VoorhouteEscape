@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace SchoolEscape.Player {
@@ -14,6 +15,12 @@ namespace SchoolEscape.Player {
 
         public float Current => _current;
         public float Normalized => settings != null && settings.MaxStamina > 0f ? _current / settings.MaxStamina : 1f;
+        public bool IsExhausted => _exhausted;
+        /// <summary>Raised when the stamina runs out.</summary>
+        public event Action Exhausted;
+        /// <summary>Raised when the player may sprint again.</summary>
+        public event Action Recovered;
+
         public bool CanSprint => settings == null || !settings.StaminaEnabled || !_exhausted;
 
         private void Awake() {
@@ -31,12 +38,18 @@ namespace SchoolEscape.Player {
             if (isSprinting) {
                 _current = Mathf.Max(0f, _current - settings.StaminaDrainPerSecond * deltaTime);
                 _regenTimer = settings.StaminaRegenDelay;
-                if (_current <= 0f) _exhausted = true;
+                if (_current <= 0f && !_exhausted) {
+                    _exhausted = true;
+                    Exhausted?.Invoke();
+                }
             } else {
                 if (_regenTimer > 0f) _regenTimer -= deltaTime;
                 else _current = Mathf.Min(settings.MaxStamina, _current + settings.StaminaRegenPerSecond * deltaTime);
 
-                if (_exhausted && _current >= settings.MinStaminaToSprint) _exhausted = false;
+                if (_exhausted && _current >= settings.MinStaminaToSprint) {
+                    _exhausted = false;
+                    Recovered?.Invoke();
+                }
             }
         }
     }

@@ -2,6 +2,8 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Events;
+using SchoolEscape.Audio;
+using SchoolEscape.Core;
 using SchoolEscape.Interaction;
 
 namespace SchoolEscape.World {
@@ -47,6 +49,12 @@ namespace SchoolEscape.World {
         [Header("NavMesh (optional)")]
         [Tooltip("A NavMeshObstacle (Carve on) that blocks the supervisor while the door is locked. It is switched off when the door unlocks.")]
         [SerializeField] private NavMeshObstacle blockNavMeshWhileLocked;
+
+        [Header("Progress channels (optional, for objectives)")]
+        [Tooltip("Raised when the door is unlocked.")]
+        [SerializeField] private GameEventChannel unlockedChannel;
+        [Tooltip("Raised when the door has opened. Give your exit door a channel and use it in an objective.")]
+        [SerializeField] private GameEventChannel openedChannel;
 
         [Header("Events")]
         [SerializeField] private UnityEvent onUnlocked;
@@ -119,7 +127,7 @@ namespace SchoolEscape.World {
                     if (result == RequirementResult.InputRequested) return;
                     if (result == RequirementResult.NotSatisfied) {
                         interactor.ShowFeedback(feedback);
-                        PlaySound(lockedClip);
+                        PlaySound(lockedClip, SoundId.DoorLocked);
                         return;
                     }
                     if (!string.IsNullOrEmpty(feedback)) interactor.ShowFeedback(feedback);
@@ -141,8 +149,9 @@ namespace SchoolEscape.World {
             if (_unlocked) return;
             _unlocked = true;
             if (blockNavMeshWhileLocked != null) blockNavMeshWhileLocked.enabled = false;
-            PlaySound(unlockClip);
+            PlaySound(unlockClip, SoundId.DoorUnlock);
             onUnlocked?.Invoke();
+            if (unlockedChannel != null) unlockedChannel.Raise();
             if (openNow) Open();
         }
 
@@ -163,12 +172,13 @@ namespace SchoolEscape.World {
 
         private IEnumerator OpenRoutine() {
             _busy = true;
-            PlaySound(openClip);
+            PlaySound(openClip, openMode == DoorOpenMode.Disappear ? SoundId.BarricadeBreak : SoundId.DoorOpen);
             yield return Animate(0f, 1f);
 
             _isOpen = true;
             _busy = false;
             onOpened?.Invoke();
+            if (openedChannel != null) openedChannel.Raise();
 
             if (openMode == DoorOpenMode.Disappear) {
                 movingPart.gameObject.SetActive(false);
@@ -183,7 +193,7 @@ namespace SchoolEscape.World {
 
         private IEnumerator CloseRoutine() {
             _busy = true;
-            PlaySound(closeClip);
+            PlaySound(closeClip, SoundId.DoorClose);
             yield return Animate(1f, 0f);
             _isOpen = false;
             _busy = false;
@@ -258,8 +268,10 @@ namespace SchoolEscape.World {
         }
 #endif
 
-        private void PlaySound(AudioClip clip) {
+        // A clip assigned on this door wins; otherwise the sound comes from the Audio Library.
+        private void PlaySound(AudioClip clip, SoundId fallback) {
             if (clip != null) AudioSource.PlayClipAtPoint(clip, transform.position);
+            else AudioManager.PlayAt(fallback, transform.position + Vector3.up);
         }
     }
 }

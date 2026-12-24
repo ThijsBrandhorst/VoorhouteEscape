@@ -3,42 +3,35 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
+using SchoolEscape.Audio;
 
-namespace SchoolEscape.UI
-{
+namespace SchoolEscape.UI {
     /// <summary>
     /// Small helper set for building uGUI in code (canvases, panels, text, buttons, input, slider, toggle).
     /// Requires TextMeshPro essentials (Window > TextMeshPro > Import TMP Essential Resources).
     /// </summary>
-    public static class UiKit
-    {
+    public static class UiKit {
         private static Sprite _rounded;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => _rounded = null;
 
-        public static Sprite RoundedSprite
-        {
-            get
-            {
+        public static Sprite RoundedSprite {
+            get {
                 if (_rounded == null) _rounded = BuildRoundedSprite(16, 48);
                 return _rounded;
             }
         }
 
-        private static Sprite BuildRoundedSprite(int radius, int size)
-        {
-            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false)
-            {
+        private static Sprite BuildRoundedSprite(int radius, int size) {
+            var tex = new Texture2D(size, size, TextureFormat.RGBA32, false) {
                 wrapMode = TextureWrapMode.Clamp,
                 filterMode = FilterMode.Bilinear,
                 hideFlags = HideFlags.HideAndDontSave
             };
             var pixels = new Color32[size * size];
-            for (int y = 0; y < size; y++)
-            {
-                for (int x = 0; x < size; x++)
-                {
+            for (int y = 0; y < size; y++) {
+                for (int x = 0; x < size; x++) {
                     float cx = Mathf.Clamp(x + 0.5f, radius, size - radius);
                     float cy = Mathf.Clamp(y + 0.5f, radius, size - radius);
                     float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(cx, cy));
@@ -54,8 +47,7 @@ namespace SchoolEscape.UI
 
         // ---------- Canvas / EventSystem ----------
 
-        public static Canvas CreateCanvas(Transform parent, string name, int sortingOrder)
-        {
+        public static Canvas CreateCanvas(Transform parent, string name, int sortingOrder) {
             var go = new GameObject(name, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             go.transform.SetParent(parent, false);
             var canvas = go.GetComponent<Canvas>();
@@ -69,8 +61,7 @@ namespace SchoolEscape.UI
             return canvas;
         }
 
-        public static void EnsureEventSystem()
-        {
+        public static void EnsureEventSystem() {
             if (Object.FindFirstObjectByType<EventSystem>() != null) return;
             var go = new GameObject("EventSystem", typeof(EventSystem));
             var module = go.AddComponent<InputSystemUIInputModule>();
@@ -79,15 +70,13 @@ namespace SchoolEscape.UI
 
         // ---------- Layout helpers ----------
 
-        public static RectTransform CreateRect(string name, Transform parent)
-        {
+        public static RectTransform CreateRect(string name, Transform parent) {
             var go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
             return (RectTransform)go.transform;
         }
 
-        public static void SetRect(RectTransform rt, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax)
-        {
+        public static void SetRect(RectTransform rt, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax) {
             rt.anchorMin = anchorMin;
             rt.anchorMax = anchorMax;
             rt.offsetMin = offsetMin;
@@ -98,8 +87,7 @@ namespace SchoolEscape.UI
             => SetRect(rt, Vector2.zero, Vector2.one, new Vector2(left, bottom), new Vector2(-right, -top));
 
         /// <summary>Fixed-size placement relative to an anchor point.</summary>
-        public static void Place(RectTransform rt, Vector2 anchor, Vector2 pivot, Vector2 anchoredPos, Vector2 size)
-        {
+        public static void Place(RectTransform rt, Vector2 anchor, Vector2 pivot, Vector2 anchoredPos, Vector2 size) {
             rt.anchorMin = anchor;
             rt.anchorMax = anchor;
             rt.pivot = pivot;
@@ -107,16 +95,14 @@ namespace SchoolEscape.UI
             rt.sizeDelta = size;
         }
 
-        public static LayoutElement AddLayout(Component c, float minW = -1, float minH = -1, float prefW = -1, float prefH = -1, float flexW = -1, float flexH = -1)
-        {
+        public static LayoutElement AddLayout(Component c, float minW = -1, float minH = -1, float prefW = -1, float prefH = -1, float flexW = -1, float flexH = -1) {
             if (!c.TryGetComponent(out LayoutElement le)) le = c.gameObject.AddComponent<LayoutElement>();
             le.minWidth = minW; le.minHeight = minH; le.preferredWidth = prefW; le.preferredHeight = prefH;
             le.flexibleWidth = flexW; le.flexibleHeight = flexH;
             return le;
         }
 
-        public static VerticalLayoutGroup AddVLayout(GameObject go, float spacing, int padding, TextAnchor align, bool expandWidth)
-        {
+        public static VerticalLayoutGroup AddVLayout(GameObject go, float spacing, int padding, TextAnchor align, bool expandWidth) {
             var v = go.AddComponent<VerticalLayoutGroup>();
             v.spacing = spacing;
             v.padding = new RectOffset(padding, padding, padding, padding);
@@ -128,8 +114,7 @@ namespace SchoolEscape.UI
             return v;
         }
 
-        public static HorizontalLayoutGroup AddHLayout(GameObject go, float spacing, int padding, TextAnchor align)
-        {
+        public static HorizontalLayoutGroup AddHLayout(GameObject go, float spacing, int padding, TextAnchor align) {
             var h = go.AddComponent<HorizontalLayoutGroup>();
             h.spacing = spacing;
             h.padding = new RectOffset(padding, padding, padding, padding);
@@ -143,14 +128,12 @@ namespace SchoolEscape.UI
 
         // ---------- Widgets ----------
 
-        public static Image CreatePanel(Transform parent, string name, Color color, bool rounded = true, bool raycast = true)
-        {
+        public static Image CreatePanel(Transform parent, string name, Color color, bool rounded = true, bool raycast = true) {
             RectTransform rt = CreateRect(name, parent);
             var img = rt.gameObject.AddComponent<Image>();
             img.color = color;
             img.raycastTarget = raycast;
-            if (rounded)
-            {
+            if (rounded) {
                 img.sprite = RoundedSprite;
                 img.type = Image.Type.Sliced;
             }
@@ -158,8 +141,7 @@ namespace SchoolEscape.UI
         }
 
         public static TextMeshProUGUI CreateText(Transform parent, string name, string text, float size, Color color,
-            TextAlignmentOptions align = TextAlignmentOptions.Left, FontStyles style = FontStyles.Normal)
-        {
+            TextAlignmentOptions align = TextAlignmentOptions.Left, FontStyles style = FontStyles.Normal) {
             RectTransform rt = CreateRect(name, parent);
             var t = rt.gameObject.AddComponent<TextMeshProUGUI>();
             t.text = text;
@@ -173,8 +155,7 @@ namespace SchoolEscape.UI
             return t;
         }
 
-        public static Button CreateButton(Transform parent, string name, string label, float fontSize, Color bg, Color textColor)
-        {
+        public static Button CreateButton(Transform parent, string name, string label, float fontSize, Color bg, Color textColor) {
             Image img = CreatePanel(parent, name, bg);
             var btn = img.gameObject.AddComponent<Button>();
             btn.targetGraphic = img;
@@ -187,16 +168,18 @@ namespace SchoolEscape.UI
             c.disabledColor = new Color(0.85f, 0.85f, 0.85f, 1f);
             c.fadeDuration = 0.08f;
             btn.colors = c;
+            btn.onClick.AddListener(PlayClickSound);
 
             TextMeshProUGUI txt = CreateText(img.transform, "Label", label, fontSize, textColor, TextAlignmentOptions.Center, FontStyles.Bold);
             Stretch(txt.rectTransform, 16, 4, 16, 4);
             return btn;
         }
 
+        private static void PlayClickSound() => AudioManager.Play(SoundId.UiClick);
+
         public static TMP_Text LabelOf(Button b) => b.GetComponentInChildren<TMP_Text>(true);
 
-        public static TMP_InputField CreateInput(Transform parent, string name, float fontSize, Color bg, Color text, Color placeholderColor, string placeholder)
-        {
+        public static TMP_InputField CreateInput(Transform parent, string name, float fontSize, Color bg, Color text, Color placeholderColor, string placeholder) {
             Image root = CreatePanel(parent, name, bg);
             root.gameObject.SetActive(false); // configure first, then enable
 
@@ -226,8 +209,7 @@ namespace SchoolEscape.UI
             return input;
         }
 
-        public static Slider CreateSlider(Transform parent, string name, Color track, Color fill, Color handle, float min, float max, float value)
-        {
+        public static Slider CreateSlider(Transform parent, string name, Color track, Color fill, Color handle, float min, float max, float value) {
             RectTransform root = CreateRect(name, parent);
             var hit = root.gameObject.AddComponent<Image>();
             hit.color = Color.clear;
@@ -258,8 +240,7 @@ namespace SchoolEscape.UI
             return slider;
         }
 
-        public static Toggle CreateToggle(Transform parent, string name, Color box, Color check, bool isOn)
-        {
+        public static Toggle CreateToggle(Transform parent, string name, Color box, Color check, bool isOn) {
             Image bg = CreatePanel(parent, name, box);
             Image mark = CreatePanel(bg.transform, "Check", check, true, false);
             SetRect(mark.rectTransform, Vector2.zero, Vector2.one, new Vector2(10, 10), new Vector2(-10, -10));

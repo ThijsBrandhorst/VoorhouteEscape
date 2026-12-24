@@ -5,17 +5,16 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using SchoolEscape.Audio;
 using SchoolEscape.Puzzles;
 
-namespace SchoolEscape.UI
-{
+namespace SchoolEscape.UI {
     /// <summary>
     /// The puzzle window. Builds its whole UI in code, themed per puzzle skin
     /// (computer, blackboard, paper, keypad). Shows QuestionPuzzleSessions.
     /// Place on the "GameSystems" object. Controlled by PuzzleManager.
     /// </summary>
-    public sealed class PuzzleWindow : MonoBehaviour
-    {
+    public sealed class PuzzleWindow : MonoBehaviour {
         private enum Phase { Asking, Answered, Finished }
         private enum ActionMode { None, Check, Next }
 
@@ -66,8 +65,7 @@ namespace SchoolEscape.UI
         private readonly StringBuilder _sb = new StringBuilder(128);
         private bool _failedHandled;
 
-        private void Awake()
-        {
+        private void Awake() {
             UiKit.EnsureEventSystem();
             Build();
             _audio = gameObject.AddComponent<AudioSource>();
@@ -78,10 +76,8 @@ namespace SchoolEscape.UI
 
         // ------------------------------------------------------------------ Public API
 
-        public void Show(PuzzleSession session)
-        {
-            if (session is not QuestionPuzzleSession question)
-            {
+        public void Show(PuzzleSession session) {
+            if (session is not QuestionPuzzleSession question) {
                 Debug.LogError($"PuzzleWindow cannot display sessions of type {session?.GetType().Name}. Add a view for it.", this);
                 Closed?.Invoke();
                 return;
@@ -110,8 +106,7 @@ namespace SchoolEscape.UI
             StartCoroutine(AnimateIn());
         }
 
-        public void Close()
-        {
+        public void Close() {
             if (!IsOpen) return;
             IsOpen = false;
             StopAllCoroutines();
@@ -121,36 +116,28 @@ namespace SchoolEscape.UI
 
         // ------------------------------------------------------------------ Update
 
-        private void Update()
-        {
+        private void Update() {
             if (!IsOpen) return;
 
             Keyboard kb = Keyboard.current;
-            if (kb != null)
-            {
+            if (kb != null) {
                 if (closeWithEscape && kb.escapeKey.wasPressedThisFrame) { Close(); return; }
 
-                if (_phase == Phase.Asking && _session.Current.Type == QuestionType.MultipleChoice)
-                {
-                    for (int i = 0; i < _activeChoices; i++)
-                    {
-                        if (kb[(Key)((int)Key.Digit1 + i)].wasPressedThisFrame || kb[(Key)((int)Key.A + i)].wasPressedThisFrame)
-                        {
+                if (_phase == Phase.Asking && _session.Current.Type == QuestionType.MultipleChoice) {
+                    for (int i = 0; i < _activeChoices; i++) {
+                        if (kb[(Key)((int)Key.Digit1 + i)].wasPressedThisFrame || kb[(Key)((int)Key.A + i)].wasPressedThisFrame) {
                             OnChoice(i);
                             break;
                         }
                     }
-                }
-                else if (_phase == Phase.Answered && _actionMode == ActionMode.Next && Time.frameCount != _answerFrame
-                         && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame))
-                {
+                } else if (_phase == Phase.Answered && _actionMode == ActionMode.Next && Time.frameCount != _answerFrame
+                           && (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame)) {
                     OnNext();
                 }
             }
 
             if (_phase != Phase.Finished && _session.State == PuzzleState.InProgress && _deadline > 0f
-                && Time.unscaledTime >= _deadline && !_failedHandled)
-            {
+                && Time.unscaledTime >= _deadline && !_failedHandled) {
                 _session.Expire();
                 ShowFailed();
                 return;
@@ -160,8 +147,7 @@ namespace SchoolEscape.UI
 
         // ------------------------------------------------------------------ Question flow
 
-        private void ShowQuestion()
-        {
+        private void ShowQuestion() {
             _phase = Phase.Asking;
             QuestionData q = _session.Current;
 
@@ -172,8 +158,7 @@ namespace SchoolEscape.UI
 
             bool multipleChoice = q.Type == QuestionType.MultipleChoice;
             _activeChoices = multipleChoice ? Mathf.Min(_session.ChoiceCount, MaxChoices) : 0;
-            for (int i = 0; i < MaxChoices; i++)
-            {
+            for (int i = 0; i < MaxChoices; i++) {
                 Button b = _choiceButtons[i];
                 bool active = i < _activeChoices;
                 b.gameObject.SetActive(active);
@@ -184,8 +169,7 @@ namespace SchoolEscape.UI
             }
 
             _input.gameObject.SetActive(!multipleChoice);
-            if (!multipleChoice)
-            {
+            if (!multipleChoice) {
                 _input.text = string.Empty;
                 _input.interactable = true;
                 string placeholder = !string.IsNullOrEmpty(q.InputPlaceholder) ? q.InputPlaceholder
@@ -202,47 +186,39 @@ namespace SchoolEscape.UI
             UpdateStatus();
         }
 
-        private void OnChoice(int displayIndex)
-        {
+        private void OnChoice(int displayIndex) {
             if (_phase != Phase.Asking) return;
             AnswerResult result = _session.SubmitChoice(displayIndex);
             Button chosen = _choiceButtons[displayIndex];
 
-            if (result.Outcome == AnswerOutcome.Correct)
-            {
+            if (result.Outcome == AnswerOutcome.Correct) {
                 ((Image)chosen.targetGraphic).color = _palette.Good;
                 for (int i = 0; i < _activeChoices; i++) _choiceButtons[i].interactable = false;
-            }
-            else if (result.Outcome == AnswerOutcome.Incorrect)
-            {
+            } else if (result.Outcome == AnswerOutcome.Incorrect) {
                 ((Image)chosen.targetGraphic).color = _palette.Bad;
                 chosen.interactable = false;
             }
             HandleResult(result);
         }
 
-        private void OnCheck()
-        {
+        private void OnCheck() {
             if (_phase != Phase.Asking || _session.Current.Type == QuestionType.MultipleChoice) return;
             HandleResult(_session.SubmitText(_input.text));
         }
 
-        private void OnInputSubmit(string _)
-        {
+        private void OnInputSubmit(string _) {
             if (_phase == Phase.Asking) OnCheck();
         }
 
-        private void HandleResult(AnswerResult result)
-        {
-            switch (result.Outcome)
-            {
+        private void HandleResult(AnswerResult result) {
+            switch (result.Outcome) {
                 case AnswerOutcome.Invalid:
                     if (!string.IsNullOrEmpty(result.Message)) SetFeedback(result.Message, _palette.Bad);
                     StartCoroutine(FocusInputNextFrame());
                     return;
 
                 case AnswerOutcome.Incorrect:
-                    Play(incorrectClip);
+                    Play(incorrectClip, SoundId.PuzzleWrong);
                     if (_session.State == PuzzleState.Failed) { ShowFailed(); return; }
                     string message = incorrectText;
                     if (_session.AttemptsRemaining >= 0) message += $"  (Nog {_session.AttemptsRemaining} pogingen)";
@@ -251,7 +227,7 @@ namespace SchoolEscape.UI
                     return;
 
                 case AnswerOutcome.Correct:
-                    Play(correctClip);
+                    Play(correctClip, SoundId.PuzzleCorrect);
                     _phase = Phase.Answered;
                     _answerFrame = Time.frameCount;
                     _input.interactable = false;
@@ -259,48 +235,40 @@ namespace SchoolEscape.UI
                     if (!string.IsNullOrWhiteSpace(result.Message)) good += "\n" + result.Message;
                     SetFeedback(good, _palette.Good);
 
-                    if (_session.State == PuzzleState.Solved)
-                    {
+                    if (_session.State == PuzzleState.Solved) {
                         SetAction(ActionMode.None);
                         StartCoroutine(ShowSolvedAfterDelay());
-                    }
-                    else
-                    {
+                    } else {
                         SetAction(ActionMode.Next);
                     }
                     return;
             }
         }
 
-        private void OnNext()
-        {
+        private void OnNext() {
             if (_phase != Phase.Answered) return;
             _session.Advance();
             ShowQuestion();
         }
 
-        private void OnHint()
-        {
+        private void OnHint() {
             if (_phase != Phase.Asking) return;
             _hintText.text = "Hint: " + _session.UseHint();
         }
 
-        private void OnAction()
-        {
+        private void OnAction() {
             if (_actionMode == ActionMode.Check) OnCheck();
             else if (_actionMode == ActionMode.Next) OnNext();
         }
 
         // ------------------------------------------------------------------ Result screens
 
-        private IEnumerator ShowSolvedAfterDelay()
-        {
+        private IEnumerator ShowSolvedAfterDelay() {
             yield return new WaitForSecondsRealtime(solvedScreenDelay);
             if (IsOpen) ShowSolved();
         }
 
-        private void ShowSolved()
-        {
+        private void ShowSolved() {
             _phase = Phase.Finished;
             _content.SetActive(false);
             _footer.SetActive(false);
@@ -312,8 +280,7 @@ namespace SchoolEscape.UI
 
             _sb.Clear();
             _sb.Append(def.CompletionMessage);
-            foreach (PuzzleReward reward in def.Rewards)
-            {
+            foreach (PuzzleReward reward in def.Rewards) {
                 if (reward != null && !string.IsNullOrWhiteSpace(reward.DisplayMessage))
                     _sb.Append("\n\n+ ").Append(reward.DisplayMessage);
             }
@@ -322,11 +289,10 @@ namespace SchoolEscape.UI
 
             UiKit.LabelOf(_resultPrimary).text = "DOORGAAN";
             _resultSecondary.gameObject.SetActive(false);
-            Play(completeClip);
+            Play(completeClip, SoundId.PuzzleComplete);
         }
 
-        private void ShowFailed()
-        {
+        private void ShowFailed() {
             _failedHandled = true;
             _phase = Phase.Finished;
             StopAllCoroutines();
@@ -340,33 +306,29 @@ namespace SchoolEscape.UI
             UiKit.LabelOf(_resultPrimary).text = "OPNIEUW PROBEREN";
             _resultSecondary.gameObject.SetActive(true);
             UiKit.LabelOf(_resultSecondary).text = "SLUITEN";
-            Play(failClip);
+            Play(failClip, SoundId.PuzzleFail);
         }
 
-        private void OnResultPrimary()
-        {
+        private void OnResultPrimary() {
             if (_session.State == PuzzleState.Failed) RetryRequested?.Invoke();
             else Close();
         }
 
         // ------------------------------------------------------------------ Helpers
 
-        private void SetAction(ActionMode mode)
-        {
+        private void SetAction(ActionMode mode) {
             _actionMode = mode;
             _actionButton.gameObject.SetActive(mode != ActionMode.None);
             if (mode == ActionMode.Check) UiKit.LabelOf(_actionButton).text = "CONTROLEREN";
             else if (mode == ActionMode.Next) UiKit.LabelOf(_actionButton).text = _session.HasNext ? "VOLGENDE" : "KLAAR";
         }
 
-        private void SetFeedback(string text, Color color)
-        {
+        private void SetFeedback(string text, Color color) {
             _feedbackText.text = text;
             _feedbackText.color = color;
         }
 
-        private void UpdateStatus()
-        {
+        private void UpdateStatus() {
             int remaining = _deadline > 0f ? Mathf.Max(0, Mathf.CeilToInt(_deadline - Time.unscaledTime)) : -1;
             int attempts = _session.AttemptsRemaining;
             int key = remaining * 100000 + _session.StepIndex * 100 + (attempts + 1);
@@ -380,25 +342,23 @@ namespace SchoolEscape.UI
             _statusText.text = _sb.ToString();
         }
 
-        private void Play(AudioClip clip)
-        {
+        // A clip assigned here wins; otherwise the sound comes from the Audio Library.
+        private void Play(AudioClip clip, SoundId fallback) {
             if (clip != null) _audio.PlayOneShot(clip);
+            else AudioManager.Play(fallback);
         }
 
-        private IEnumerator FocusInputNextFrame()
-        {
+        private IEnumerator FocusInputNextFrame() {
             yield return null;
             if (IsOpen && _phase == Phase.Asking && _input.gameObject.activeInHierarchy)
                 _input.ActivateInputField();
         }
 
-        private IEnumerator AnimateIn()
-        {
+        private IEnumerator AnimateIn() {
             RectTransform window = _window.rectTransform;
             float time = 0f;
             const float duration = 0.18f;
-            while (time < duration)
-            {
+            while (time < duration) {
                 time += Time.unscaledDeltaTime;
                 float k = Mathf.Clamp01(time / duration);
                 k = 1f - (1f - k) * (1f - k);
@@ -410,14 +370,12 @@ namespace SchoolEscape.UI
             window.localScale = Vector3.one;
         }
 
-        private static void Style(Button b, Color bg, Color text)
-        {
+        private static void Style(Button b, Color bg, Color text) {
             ((Image)b.targetGraphic).color = bg;
             UiKit.LabelOf(b).color = text;
         }
 
-        private void ApplyPalette()
-        {
+        private void ApplyPalette() {
             UiPalette p = _palette;
             _overlay.color = p.Overlay;
             _window.color = p.Window;
@@ -442,8 +400,7 @@ namespace SchoolEscape.UI
 
         // ------------------------------------------------------------------ UI construction
 
-        private void Build()
-        {
+        private void Build() {
             _canvas = UiKit.CreateCanvas(transform, "PuzzleCanvas", sortingOrder);
             _canvasGroup = _canvas.gameObject.AddComponent<CanvasGroup>();
 
@@ -484,8 +441,7 @@ namespace SchoolEscape.UI
             _questionText.fontSizeMax = 40;
             UiKit.AddLayout(_questionText, prefH: 110);
 
-            for (int i = 0; i < MaxChoices; i++)
-            {
+            for (int i = 0; i < MaxChoices; i++) {
                 int captured = i;
                 Button b = UiKit.CreateButton(content, $"Choice{i}", "", 30, Color.gray, Color.white);
                 TMP_Text label = UiKit.LabelOf(b);

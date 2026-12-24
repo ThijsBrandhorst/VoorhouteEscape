@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70df06b39fa02bd42ab017d091fbc1db, type: 3}
+  m_Name: Objective_02_Sleutel
+  m_EditorClassIdentifier: 
+  objectiveId: pak_sleutel
+  title: Pak de sleutel van het klaslokaal
+  description: 
+  hint: 'Kijk goed rond: de sleutel is ergens verschenen.'
+  hintDelaySeconds: 90
+  completionMessage: Je hebt de sleutel! Welke deur past erbij?
+  optional: 0
+  prerequisites: []
+  requirements:
+  - type: 3
+    customLabel: Pak de sleutel
+    puzzle: {fileID: 0}
+    item: {fileID: 0}
+    amount: 1
+    zoneId: 
+    flagId: sleutel
+    channel: {fileID: 0}
+  completeWhen: 0
+  onCompleteChannels: []

@@ -4,18 +4,17 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using SchoolEscape.Audio;
 using SchoolEscape.Player;
 using SchoolEscape.Puzzles;
 using SchoolEscape.World;
 
-namespace SchoolEscape.UI
-{
+namespace SchoolEscape.UI {
     /// <summary>
     /// Number keypad screen used by KeypadStation and KeypadRequirement.
     /// Type with the keyboard (0-9, Backspace, Esc) or click the buttons. Place on "GameSystems".
     /// </summary>
-    public sealed class KeypadWindow : MonoBehaviour
-    {
+    public sealed class KeypadWindow : MonoBehaviour {
         [SerializeField] private PlayerControlLock controlLock;
         [SerializeField] private int sortingOrder = 60;
 
@@ -28,8 +27,7 @@ namespace SchoolEscape.UI
 
         public bool IsOpen { get; private set; }
 
-        private void Awake()
-        {
+        private void Awake() {
             if (controlLock == null) controlLock = FindFirstObjectByType<PlayerControlLock>();
             UiKit.EnsureEventSystem();
             _p = UiPalettes.For(PuzzleSkin.Keypad);
@@ -37,8 +35,7 @@ namespace SchoolEscape.UI
             _canvas.gameObject.SetActive(false);
         }
 
-        public void Show(ICodeTarget target)
-        {
+        public void Show(ICodeTarget target) {
             if (IsOpen || target == null) return;
             _target = target;
             _entry.Clear();
@@ -52,8 +49,7 @@ namespace SchoolEscape.UI
             if (controlLock != null) controlLock.AddLock(this);
         }
 
-        public void Close()
-        {
+        public void Close() {
             if (!IsOpen) return;
             StopAllCoroutines();
             IsOpen = false;
@@ -61,8 +57,7 @@ namespace SchoolEscape.UI
             if (controlLock != null) controlLock.RemoveLock(this);
         }
 
-        private void Update()
-        {
+        private void Update() {
             if (!IsOpen) return;
             Keyboard kb = Keyboard.current;
             if (kb == null) return;
@@ -70,8 +65,7 @@ namespace SchoolEscape.UI
             if (kb.escapeKey.wasPressedThisFrame) { Close(); return; }
             if (_busy) return;
 
-            for (int d = 0; d < 10; d++)
-            {
+            for (int d = 0; d < 10; d++) {
                 Key top = d == 0 ? Key.Digit0 : (Key)((int)Key.Digit1 + d - 1);
                 Key pad = (Key)((int)Key.Numpad0 + d);
                 if (kb[top].wasPressedThisFrame || kb[pad].wasPressedThisFrame) { AddDigit((char)('0' + d)); break; }
@@ -80,41 +74,37 @@ namespace SchoolEscape.UI
             if (kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame) Submit();
         }
 
-        private void AddDigit(char c)
-        {
+        private void AddDigit(char c) {
             if (_busy || _entry.Length >= _target.CodeLength) return;
             _entry.Append(c);
+            AudioManager.Play(SoundId.KeypadPress);
             UpdateDisplay();
             if (_entry.Length == _target.CodeLength) Submit();
         }
 
-        private void Backspace()
-        {
+        private void Backspace() {
             if (_busy || _entry.Length == 0) return;
             _entry.Length--;
             UpdateDisplay();
         }
 
-        private void ClearEntry()
-        {
+        private void ClearEntry() {
             if (_busy) return;
             _entry.Clear();
             UpdateDisplay();
         }
 
-        private void Submit()
-        {
+        private void Submit() {
             if (_busy || _entry.Length == 0) return;
             StartCoroutine(SubmitRoutine());
         }
 
-        private IEnumerator SubmitRoutine()
-        {
+        private IEnumerator SubmitRoutine() {
             _busy = true;
             yield return new WaitForSecondsRealtime(0.15f);
 
-            if (_target.TrySubmitCode(_entry.ToString()))
-            {
+            if (_target.TrySubmitCode(_entry.ToString())) {
+                AudioManager.Play(SoundId.KeypadCorrect);
                 _display.color = _p.Good;
                 _feedback.text = "Code correct!";
                 _feedback.color = _p.Good;
@@ -124,6 +114,7 @@ namespace SchoolEscape.UI
                 yield break;
             }
 
+            AudioManager.Play(SoundId.KeypadWrong);
             _display.color = _p.Bad;
             _feedback.text = "Verkeerde code.";
             _feedback.color = _p.Bad;
@@ -135,20 +126,17 @@ namespace SchoolEscape.UI
             _busy = false;
         }
 
-        private void UpdateDisplay()
-        {
+        private void UpdateDisplay() {
             var sb = new StringBuilder();
             int length = _target != null ? _target.CodeLength : 4;
-            for (int i = 0; i < length; i++)
-            {
+            for (int i = 0; i < length; i++) {
                 sb.Append(i < _entry.Length ? _entry[i] : '_');
                 if (i < length - 1) sb.Append(' ');
             }
             _display.text = sb.ToString();
         }
 
-        private void Build()
-        {
+        private void Build() {
             _canvas = UiKit.CreateCanvas(transform, "KeypadCanvas", sortingOrder);
             Image overlay = UiKit.CreatePanel(_canvas.transform, "Overlay", new Color(0, 0, 0, 0.72f), false);
             UiKit.Stretch(overlay.rectTransform);
@@ -177,8 +165,7 @@ namespace SchoolEscape.UI
             grid.constraintCount = 3;
             grid.childAlignment = TextAnchor.UpperCenter;
 
-            for (int n = 1; n <= 9; n++)
-            {
+            for (int n = 1; n <= 9; n++) {
                 char c = (char)('0' + n);
                 AddButton(gridRect, c.ToString(), () => AddDigit(c));
             }
@@ -193,10 +180,11 @@ namespace SchoolEscape.UI
             close.onClick.AddListener(Close);
         }
 
-        private void AddButton(Transform parent, string label, UnityEngine.Events.UnityAction action)
-        {
+        private void AddButton(Transform parent, string label, UnityEngine.Events.UnityAction action) {
             Button b = UiKit.CreateButton(parent, "Key" + label, label, 46, _p.Panel, _p.Text);
+            b.onClick.RemoveAllListeners(); // digits sound like keypad presses, other keys like normal clicks
             b.onClick.AddListener(action);
+            if (label.Length != 1 || !char.IsDigit(label[0])) b.onClick.AddListener(() => AudioManager.Play(SoundId.UiClick));
         }
     }
 }

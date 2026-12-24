@@ -1,0 +1,422 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97268cba134d5334d88a38513899f32b, type: 3}
+  m_Name: AudioLibrary
+  m_EditorClassIdentifier: 
+  entries:
+  - id: 0
+    clips:
+    - {fileID: 8300000, guid: 805baf6ac53d3244686f1884bfc4739c, type: 3}
+    - {fileID: 8300000, guid: ceb73a50236e9bb4f8abf7e6be846dd2, type: 3}
+    - {fileID: 8300000, guid: 1ce7b1bc8b3684a4aba0ce1599675056, type: 3}
+    - {fileID: 8300000, guid: 2413dfbe0ed1af94d9dc66e2f7bfc81b, type: 3}
+    - {fileID: 8300000, guid: 08b52abbf130bf34db07fad9c7561ccc, type: 3}
+    volume: 0.5
+    pitchMin: 0.94
+    pitchMax: 1.06
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 1
+    clips: []
+    volume: 0.75
+    pitchMin: 0.95
+    pitchMax: 1.08
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 2
+    clips: []
+    volume: 0.5
+    pitchMin: 0.95
+    pitchMax: 1.05
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 3
+    clips: []
+    volume: 0.7
+    pitchMin: 0.92
+    pitchMax: 1.05
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 4
+    clips:
+    - {fileID: 8300000, guid: 24600828c4ea4e144b4e342a4f515cb0, type: 3}
+    volume: 0.6
+    pitchMin: 0.98
+    pitchMax: 1.02
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 5
+    clips:
+    - {fileID: 8300000, guid: 4eb5fb914e93244419d375bb12ae9d4a, type: 3}
+    volume: 0.6
+    pitchMin: 0.98
+    pitchMax: 1.02
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 6
+    clips:
+    - {fileID: 8300000, guid: 56e052678fb4e2b479b6f0d9d8961619, type: 3}
+    volume: 0.8
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 7
+    clips:
+    - {fileID: 8300000, guid: e6f2c17e30e53414dad5e642b12fb569, type: 3}
+    volume: 0.8
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 1
+    minDistance: 2
+    maxDistance: 22
+    cooldown: 0
+  - id: 8
+    clips:
+    - {fileID: 8300000, guid: 689fff2d91552974b8c529c28c3584d1, type: 3}
+    volume: 0.8
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 1
+    minDistance: 2
+    maxDistance: 22
+    cooldown: 0
+  - id: 9
+    clips: []
+    volume: 0.7
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 1
+    minDistance: 2
+    maxDistance: 18
+    cooldown: 0.3
+  - id: 10
+    clips: []
+    volume: 0.8
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 1
+    minDistance: 2
+    maxDistance: 22
+    cooldown: 0
+  - id: 11
+    clips: []
+    volume: 0.8
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 1
+    minDistance: 2
+    maxDistance: 22
+    cooldown: 0
+  - id: 12
+    clips: []
+    volume: 0.6
+    pitchMin: 0.97
+    pitchMax: 1.03
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 13
+    clips: []
+    volume: 0.8
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 14
+    clips: []
+    volume: 0.8
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 15
+    clips:
+    - {fileID: 8300000, guid: da569c831e29d974bbef2777445ccf81, type: 3}
+    volume: 0.5
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0.05
+  - id: 16
+    clips: []
+    volume: 0.8
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 17
+    clips:
+    - {fileID: 8300000, guid: a82686fe863ed0142b891fa8fa616cc7, type: 3}
+    volume: 0.8
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 18
+    clips:
+    - {fileID: 8300000, guid: b7a9c554b1a51264481226e8c613a103, type: 3}
+    volume: 0.8
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 19
+    clips:
+    - {fileID: 8300000, guid: b688cfd437331bf4788599f4c36dc1ef, type: 3}
+    volume: 0.8
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 20
+    clips: []
+    volume: 0.8
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 21
+    clips: []
+    volume: 0.8
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 22
+    clips: []
+    volume: 0.8
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 23
+    clips: []
+    volume: 0.6
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 1
+  - id: 24
+    clips: []
+    volume: 0.6
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 25
+    clips: []
+    volume: 0.7
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 26
+    clips: []
+    volume: 0.7
+    pitchMin: 0.93
+    pitchMax: 1.05
+    category: 0
+    spatial: 1
+    minDistance: 2
+    maxDistance: 22
+    cooldown: 0
+  - id: 27
+    clips: []
+    volume: 0.9
+    pitchMin: 0.95
+    pitchMax: 1.08
+    category: 0
+    spatial: 1
+    minDistance: 3
+    maxDistance: 32
+    cooldown: 0
+  - id: 28
+    clips: []
+    volume: 0.9
+    pitchMin: 1
+    pitchMax: 1
+    category: 1
+    spatial: 1
+    minDistance: 3
+    maxDistance: 28
+    cooldown: 1.5
+  - id: 29
+    clips:
+    - {fileID: 8300000, guid: 489595ad39bcd984ca3f1970674daed3, type: 3}
+    volume: 0.9
+    pitchMin: 1
+    pitchMax: 1
+    category: 1
+    spatial: 1
+    minDistance: 3
+    maxDistance: 28
+    cooldown: 1.5
+  - id: 30
+    clips: []
+    volume: 0.9
+    pitchMin: 1
+    pitchMax: 1
+    category: 1
+    spatial: 1
+    minDistance: 3
+    maxDistance: 28
+    cooldown: 1.5
+  - id: 31
+    clips: []
+    volume: 0.9
+    pitchMin: 1
+    pitchMax: 1
+    category: 1
+    spatial: 1
+    minDistance: 3
+    maxDistance: 28
+    cooldown: 1.5
+  - id: 32
+    clips: []
+    volume: 0.9
+    pitchMin: 1
+    pitchMax: 1
+    category: 1
+    spatial: 1
+    minDistance: 3
+    maxDistance: 28
+    cooldown: 1.5
+  - id: 33
+    clips: []
+    volume: 0.35
+    pitchMin: 1
+    pitchMax: 1
+    category: 2
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 34
+    clips: []
+    volume: 0.6
+    pitchMin: 1
+    pitchMax: 1
+    category: 2
+    spatial: 1
+    minDistance: 5
+    maxDistance: 45
+    cooldown: 0
+  - id: 35
+    clips:
+    - {fileID: 8300000, guid: 21fce8ce5f7ce8e4088d49b245b3fce2, type: 3}
+    volume: 0.35
+    pitchMin: 1
+    pitchMax: 1
+    category: 3
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 36
+    clips: []
+    volume: 0.4
+    pitchMin: 1
+    pitchMax: 1
+    category: 3
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 37
+    clips: []
+    volume: 0.5
+    pitchMin: 1
+    pitchMax: 1
+    category: 3
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
+  - id: 38
+    clips:
+    - {fileID: 8300000, guid: 6ed7063e729fc664ba340939b677d93c, type: 3}
+    volume: 0.7
+    pitchMin: 1
+    pitchMax: 1
+    category: 0
+    spatial: 0
+    minDistance: 2
+    maxDistance: 25
+    cooldown: 0
